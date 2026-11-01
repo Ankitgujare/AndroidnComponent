@@ -13,12 +13,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.androidjetpack._2_Asynchronous_Kotlin.ui.theme.AndroidJetpackTheme
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlin.concurrent.thread
+import kotlin.concurrent.timerTask
+import kotlin.system.measureTimeMillis
 
 class CoroutineActivity : ComponentActivity() {
+    private var time=0L
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val TAG=javaClass.simpleName
@@ -32,7 +41,68 @@ class CoroutineActivity : ComponentActivity() {
                 }
             }
         }
-        runBlocking {
+
+  val job=GlobalScope.launch(Dispatchers.IO){
+           time= measureTimeMillis {
+
+                launch{
+                    delay(5000L)
+                    Log.d(TAG,"Coroutine A is Completed")
+                }
+
+                launch{
+                    delay(5000L)
+                    Log.d(TAG,"Coroutine B is Completed")
+                }
+
+            }
+
+            Log.d(TAG,"Parent completed")
+            Log.d(TAG,"Time tekan by :: $time")
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        /* GlobalScope.launch(Dispatchers.Main) {
+             Log.d("CoroutineActivity","Globalscope Launch has started...${Thread.currentThread().name }}")
+             val time= measureTimeMillis  {
+                 val answer1=networkCall()
+                 val answer2=networkCall1()
+             }
+
+
+             Log.d("CoroutineActivity","total time tekan$time}")
+
+         }*/
+
+
+
+      /*   runBlocking( Dispatchers.IO) {
+
+             Log.d("CoroutineActivity","runblocking Launch has started...${Thread.currentThread().name }}")
+             val time= measureTimeMillis  {
+                 val answer1=networkCall()
+                 val answer2=networkCall1()
+             }
+
+
+             Log.d("CoroutineActivity","total time tekan$time}")
+         }*/
+
+
+
+
+      /*  runBlocking {
 
 
             launch(Dispatchers.IO) {
@@ -48,9 +118,55 @@ class CoroutineActivity : ComponentActivity() {
             Log.d(TAG,"Runblocking started")
             delay(3000L)
             Log.d(TAG,"Runblocking End")
-        }
+        }*/
+
+
+        val context= Job() + Dispatchers.IO+ CoroutineName("MyCoroutine")
+       /* runBlocking(context) {
+
+            Log.d("CoroutineActivity","runblocking Launch has started...${Thread.currentThread().name }}")
+            val time= measureTimeMillis  {
+                val answer1=networkCall()
+                val answer2=networkCall1()
+            }
+
+
+            Log.d("CoroutineActivity","total time tekan$time}")
+        }*/
+
+
+        Log.d(TAG,"total time tekan $time")
         Log.d(TAG,"back to Main")
+
 
     }
 }
+
+
+
+
+
+
+
+
+suspend fun networkCall():String {
+    Log.d("CoroutineActivity","Network Call 1 started")
+    delay(3000L)
+    Log.d("CoroutineActivity","Network Call 1 Finished")
+    return "Data 1"
+}
+
+suspend fun networkCall1():String {
+    Log.d("CoroutineActivity","Network Call 2 started")
+    delay(3000L)
+    Log.d("CoroutineActivity","Network Call 2 Finished")
+    return "Data 2"
+}
+
+
+
+
+
+
+
 
