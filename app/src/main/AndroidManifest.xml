@@ -13,15 +13,17 @@
         android:theme="@style/Theme.AndroidJetpack">
         <activity
             android:name="._2_Asynchronous_Kotlin.flowsActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/title_activity_flows"
-            android:theme="@style/Theme.AndroidJetpack" />
-
-        <intent-filter>
+            android:theme="@style/Theme.AndroidJetpack" >
+            <intent-filter>
             <action android:name="android.intent.action.MAIN" />
 
             <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+            </intent-filter>
+        </activity>
+
+
         <activity
             android:name="._2_Asynchronous_Kotlin.CoroutineActivity"
             android:exported="true"
