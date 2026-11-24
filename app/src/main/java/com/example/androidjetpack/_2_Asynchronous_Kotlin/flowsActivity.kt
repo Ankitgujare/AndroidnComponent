@@ -37,11 +37,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class flowsActivity : ComponentActivity() {
-    val viewmodel= CountDownViewmodel()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+//            val viewmodel : CountDownViewmodel = viewModel()
+
+
 
 
             LaunchedEffect(Unit) {
@@ -65,7 +68,7 @@ class flowsActivity : ComponentActivity() {
             }
             Log.d("dddd","Out of the LaunchEffect")
 
-
+            val stateflowstate=viewmodel.statecount
             val currentstate=viewmodel.state.asFlow()
                 val composestate=viewmodel.state.observeAsState()
             val lifecycleOwner = LocalLifecycleOwner.current
@@ -136,6 +139,31 @@ class flowsActivity : ComponentActivity() {
                     Text("setValue")
                 }
 
+                Text(
+                    text = stateflowstate.value.toString(),
+                    textAlign = TextAlign.Center,
+                    fontSize = 30.sp
+                )
+
+                Button(onClick = {
+                    viewmodel.updatestateflow()
+                }) {
+                    Text("stateflow")
+                }
+
+
+
+                Text(
+                    text = stateflowstate.value.toString(),
+                    textAlign = TextAlign.Center,
+                    fontSize = 30.sp
+                )
+
+                Button(onClick = {
+                    viewmodel.updatestateflow()
+                }) {
+                    Text("stateflow")
+                }
 
 
 

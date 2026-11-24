@@ -11,12 +11,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
-
-class CountDownViewmodel: ViewModel(){
-
+ public class CountDownViewmodel: ViewModel(){
 
 
-    val _statecount= MutableStateFlow<Int>(0)
+
+    private val _statecount= MutableStateFlow<Int>(0)
     val statecount= _statecount
     private val _currentstate = MutableLiveData<Int>()
     val state: LiveData<Int> = _currentstate
@@ -36,6 +35,10 @@ class CountDownViewmodel: ViewModel(){
         _currentstate.postValue(1001)
     }
 
+
+    fun updatestateflow(){
+        _statecount.value+=1
+    }
 
 
 
