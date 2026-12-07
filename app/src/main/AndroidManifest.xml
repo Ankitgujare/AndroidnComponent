@@ -12,24 +12,24 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AndroidJetpack">
         <activity
+            android:name="._2_Asynchronous_Kotlin.coroutineCancelationActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AndroidJetpack" >
+
+
+
+        </activity>
+        <activity
             android:name="._2_Asynchronous_Kotlin.flowsActivity"
             android:exported="true"
             android:label="@string/title_activity_flows"
-            android:theme="@style/Theme.AndroidJetpack" >
-            <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-
-            <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            android:theme="@style/Theme.AndroidJetpack">
         </activity>
-
-
         <activity
             android:name="._2_Asynchronous_Kotlin.CoroutineActivity"
             android:exported="true"
             android:label="@string/title_activity_coroutine"
-            android:theme="@style/Theme.AndroidJetpack">
-        </activity>
+            android:theme="@style/Theme.AndroidJetpack"></activity>
         <activity
             android:name="._1_activitylifecycle.ActivityLifeCycle"
             android:exported="false"
@@ -43,7 +43,14 @@
             android:exported="true"
             android:label="@string/app_name"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.AndroidJetpack"></activity>
+            android:theme="@style/Theme.AndroidJetpack" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>
